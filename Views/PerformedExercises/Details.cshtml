@@ -1,0 +1,52 @@
+@model BeFit.Models.PerformedExercise
+
+@{
+    ViewData["Title"] = "Szczegóły ćwiczenia";
+}
+
+<h1>Szczegóły ćwiczenia</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Typ ćwiczenia
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ExerciseType.Name)
+        </dd>
+        
+        <dt class = "col-sm-2">
+            Data sesji
+        </dt>
+        <dd class = "col-sm-10">
+            @Model.TrainingSession?.StartTime.ToString("dd.MM.yyyy HH:mm")
+        </dd>
+
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.SeriesCount)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.SeriesCount)
+        </dd>
+
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.RepsCount)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.RepsCount)
+        </dd>
+
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Weight)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Weight) kg
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Edytuj</a> |
+    @* Przycisk powrotu do szczegółów sesji, z której pochodzi ćwiczenie *@
+    <a asp-controller="TrainingSessions" asp-action="Details" asp-route-id="@Model?.TrainingSessionId" class="btn btn-secondary">Powrót do sesji</a>
+</div>

@@ -1,0 +1,67 @@
+@model BeFit.Models.TrainingSession
+
+@{
+    ViewData["Title"] = "Szczegóły Sesji Treningowej";
+}
+
+<h2 class="display-4">Szczegóły Sesji Treningowej</h2>
+<hr />
+
+<div class="mb-4">
+    <p>
+        <strong>Rozpoczęcie:</strong> @Model.StartTime.ToString("dd.MM.yyyy HH:mm")
+    </p>
+    <p>
+        <strong>Zakończenie:</strong> @Model.EndTime.ToString("dd.MM.yyyy HH:mm")
+    </p>
+    <p>
+        <strong>Czas trwania:</strong> @((Model.EndTime - Model.StartTime).TotalMinutes.ToString("N0")) minut
+    </p>
+</div>
+
+<div class="d-flex mb-4">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning me-2">Edytuj Sesję</a>
+    <a asp-action="Index" class="btn btn-secondary me-2">Powrót do Listy Sesji</a>
+    <a asp-controller="PerformedExercises" asp-action="Create" 
+       asp-route-sessionId="@Model.Id" class="btn btn-primary">Dodaj Ćwiczenie do Sesji</a>
+</div>
+
+<h3>Wykonane Ćwiczenia</h3>
+@if (Model.PerformedExercises != null && Model.PerformedExercises.Any())
+{
+    <table class="table table-striped table-hover mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Typ Ćwiczenia</th>
+                <th>Obciążenie (kg)</th>
+                <th>Serie</th>
+                <th>Powtórzenia</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.PerformedExercises.OrderBy(pe => pe.Id))
+            {
+                <tr>
+                    <td>@(item.ExerciseType?.Name ?? "Brak typu")</td>
+                    <td>@item.Weight.ToString("N2")</td>
+                    @* Poprawne nazwy właściwości: SeriesCount i RepsCount *@
+                    <td>@Html.DisplayFor(modelItem => item.SeriesCount)</td> 
+                    <td>@Html.DisplayFor(modelItem => item.RepsCount)</td> 
+                    <td>
+                        <a asp-controller="PerformedExercises" asp-action="Edit" asp-route-id="@item.Id">Edytuj</a> |
+                        <a asp-controller="PerformedExercises" asp-action="Delete" asp-route-id="@item.Id">Usuń</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info" role="alert">
+        Brak wykonanych ćwiczeń w tej sesji.
+        <a asp-controller="PerformedExercises" asp-action="Create" 
+           asp-route-sessionId="@Model.Id" class="alert-link">Dodaj pierwsze ćwiczenie.</a>
+    </div>
+}

@@ -1,0 +1,22 @@
+@model BeFit.Models.TrainingSession
+
+@{
+    ViewData["Title"] = "Usuń sesję treningową";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<h4>Czy na pewno chcesz usunąć tę sesję?</h4>
+
+<div>
+    <p><strong>Start:</strong> @Model.StartTime.ToString("dd.MM.yyyy HH:mm")</p>
+    <p><strong>Koniec:</strong> @Model.EndTime.ToString("dd.MM.yyyy HH:mm")</p>
+    <p><strong>Czas trwania:</strong> @((Model.EndTime - Model.StartTime).TotalMinutes) minut</p>
+</div>
+
+@* POPRAWKA PONIŻEJ: asp-action musi być "Delete", nie "DeleteConfirmed" *@
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Usuń</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>

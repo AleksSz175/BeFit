@@ -1,0 +1,55 @@
+@model BeFit.Models.PerformedExercise
+
+@{
+    ViewData["Title"] = "Edytuj ćwiczenie";
+}
+
+<h1>Edytuj ćwiczenie</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="TrainingSessionId" /> 
+
+            <div class="form-group mb-3">
+                <label class="control-label fw-bold">Sesja</label>
+                <input type="text" class="form-control" value="@Model.TrainingSession?.StartTime" disabled />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ExerciseTypeId" class="control-label fw-bold"></label>
+                <select asp-for="ExerciseTypeId" class="form-control" asp-items="ViewBag.ExerciseTypeId"></select>
+                <span asp-validation-for="ExerciseTypeId" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 form-group mb-3">
+                    <label asp-for="SeriesCount" class="control-label fw-bold"></label>
+                    <input asp-for="SeriesCount" class="form-control" />
+                    <span asp-validation-for="SeriesCount" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 form-group mb-3">
+                    <label asp-for="RepsCount" class="control-label fw-bold"></label>
+                    <input asp-for="RepsCount" class="form-control" />
+                    <span asp-validation-for="RepsCount" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 form-group mb-3">
+                    <label asp-for="Weight" class="control-label fw-bold"></label>
+                    <input asp-for="Weight" class="form-control" />
+                    <span asp-validation-for="Weight" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Zapisz" class="btn btn-primary" />
+                <a href="javascript:history.go(-1)" class="btn btn-secondary">Anuluj</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,28 @@
+@model BeFit.Models.PerformedExercise
+
+@{
+    ViewData["Title"] = "Usuń ćwiczenie";
+}
+
+<h1>Usuń ćwiczenie</h1>
+
+<h3>Czy na pewno chcesz usunąć to ćwiczenie?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">Typ:</dt>
+        <dd class = "col-sm-10">@Html.DisplayFor(model => model.ExerciseType.Name)</dd>
+        
+        <dt class = "col-sm-2">Serie x Powt.:</dt>
+        <dd class = "col-sm-10">@Model.SeriesCount x @Model.RepsCount</dd>
+
+        <dt class = "col-sm-2">Ciężar:</dt>
+        <dd class = "col-sm-10">@Model.Weight kg</dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Usuń" class="btn btn-danger" /> |
+        <a href="javascript:history.go(-1)" class="btn btn-secondary">Anuluj</a>
+    </form>
+</div>

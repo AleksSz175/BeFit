@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Strona główna";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm border">
+    <div class="container-fluid py-5 text-center">
+        <h1 class="display-4 fw-bold text-primary">Witaj w BeFit! 💪</h1>
+        <p class="col-md-8 fs-4 mx-auto">
+            Twój osobisty dziennik treningowy. Śledź postępy, bij rekordy i buduj lepszą wersję siebie każdego dnia.
+        </p>
+        
+        <div class="mt-4">
+            @* POPRAWKA PONIŻEJ: Dodano ?. oraz == true *@
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="TrainingSessions" asp-action="Create" class="btn btn-primary btn-lg px-4 gap-3">
+                    Rozpocznij Trening
+                </a>
+                <a asp-controller="Stats" asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">
+                    Sprawdź Statystyki
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Register" class="btn btn-success btn-lg px-4 gap-3">
+                    Dołącz do nas
+                </a>
+                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-lg px-4">
+                    Zaloguj się
+                </a>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row align-items-md-stretch">
+    <div class="col-md-6 mb-3">
+        <div class="h-100 p-5 text-white bg-dark rounded-3">
+            <h2>Twoje postępy</h2>
+            <p>Analizuj swoje wyniki z ostatnich 4 tygodni. Zobacz, jak rośnie Twoja siła i wytrzymałość dzięki naszym wykresom i tabelom.</p>
+            <a asp-controller="Stats" asp-action="Index" class="btn btn-outline-light" type="button">Zobacz statystyki</a>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="h-100 p-5 bg-body-tertiary border rounded-3">
+            <h2>Baza ćwiczeń</h2>
+            <p>Przeglądaj dostępne typy ćwiczeń. Jako administrator możesz definiować nowe ruchy i opisywać techniki.</p>
+            <a asp-controller="ExerciseTypes" asp-action="Index" class="btn btn-outline-secondary" type="button">Przeglądaj ćwiczenia</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,68 @@
+@model BeFit.Models.StatystykiUzytkownikaViewModel
+
+@{
+    ViewData["Title"] = "Statystyki Treningowe";
+}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1 class="display-4">Statystyki Treningowe</h1>
+        <p class="lead text-muted">@Model.OkresAnalizy</p>
+    </div>
+</div>
+
+<hr />
+
+@if (!Model.StatystykiCwiczen.Any())
+{
+    <div class="alert alert-info" role="alert">
+        Nie znaleziono żadnych wykonanych ćwiczeń w Twoich sesjach treningowych w ciągu ostatnich 4 tygodni.
+        <a asp-controller="TrainingSessions" asp-action="Create" class="alert-link">Rozpocznij nowy trening!</a>
+    </div>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.StatystykiCwiczen.First().ExerciseName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.StatystykiCwiczen.First().Count)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.StatystykiCwiczen.First().TotalReps)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.StatystykiCwiczen.First().AverageWeight)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.StatystykiCwiczen.First().MaxWeight)
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.StatystykiCwiczen)
+            {
+                <tr>
+                    <td>
+                        <strong>@Html.DisplayFor(modelItem => item.ExerciseName)</strong>
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Count)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TotalReps)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.AverageWeight)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.MaxWeight)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
